@@ -1,0 +1,19 @@
+{
+  "listen": "0.0.0.0:8080",
+  "admin_listen": "0.0.0.0:8081",
+  "upstream_timeout": 30,
+  "routes": [
+    {
+      "name": "north",
+      "prefix": "/north/v1",
+      "upstream": "http://north-ds:8001",
+      "upstream_prefix": "/api/inspection/v1/stations/north"
+    },
+    {
+      "name": "south",
+      "prefix": "/south/v1",
+      "upstream": "http://south-ds:8001",
+      "upstream_prefix": "/api/inspection/v1/stations/south"
+    }
+  ]
+}

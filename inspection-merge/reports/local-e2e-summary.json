@@ -1,0 +1,235 @@
+{
+  "work_dir": "/tmp/inspection-e2e-58gte2o0",
+  "ok": true,
+  "checks": [
+    {
+      "name": "north-batch7-at-version-3",
+      "ok": true,
+      "detail": "version=3 findings=3"
+    },
+    {
+      "name": "south-batch7-independent-version-2",
+      "ok": true,
+      "detail": "version=2"
+    },
+    {
+      "name": "same-number-batch1-distinguishable",
+      "ok": true,
+      "detail": "north/south batch 1 contents disjoint"
+    },
+    {
+      "name": "north7-has-north-handover-findings",
+      "ok": true,
+      "detail": "['北站移交批次7：版本1 初检异常项 A', '北站移交批次7：版本2 复检确认异常项 A 成立', '北站移交批次7：版本3 补充金相记录']"
+    },
+    {
+      "name": "handover-append-200",
+      "ok": true,
+      "detail": "status=200 body={'ok': True, 'result': 'finding_appended', 'station': 'north', 'batch_id': 7, 'previous_version': 3, 'version': 4, 'idempotent_replay': False, 'finding': {'id': 326, 'batch_id': 7, 'content': '验收样例：移交期间确认追加发现，批次由版本3变为版本4', 'added_version': 4, 'created_at': '2026-12-08T21:20:59Z'}, 'batch': {'station"
+    },
+    {
+      "name": "handover-append-version-4",
+      "ok": true,
+      "detail": "version=4 finding_id=326"
+    },
+    {
+      "name": "stale-v3-signoff-conflict",
+      "ok": true,
+      "detail": "status=409 body={'ok': False, 'error': 'version_conflict', 'message': '签核版本 3 与当前版本 4 不一致；请以版本 4 重新审阅签核', 'details': {'station': 'north', 'batch_id': 7, 'submitted_version': 3, 'current_version': 4, 'batch': {'station': 'north', 'id': 7, 'sample_id': 'SAMPLE-N-HANDOVER', 'version': 4, 'status': 'open', 'signed_version': None, 'signed_at': None, 'findings': [{'id': 101, 'batch_id': 7, 'content': '北站移交批次7：版本1 初检异常项"
+    },
+    {
+      "name": "version4-findings-readable",
+      "ok": true,
+      "detail": "version=4 count=4"
+    },
+    {
+      "name": "supervisor-migration-started",
+      "ok": true,
+      "detail": "status=200 body={'ok': True, 'started': True, 'status': {'phase': 'migrating', 'baseline_done': False, 'baseline_seq': 0, 'replicated_seq': 0, 'replayed_requests': 0, 'replay_errors': 0, 'north_max_seq': 0, 'barrier_"
+    },
+    {
+      "name": "cutover-accepted",
+      "ok": true,
+      "detail": "status=202 body={'ok': True, 'cutover_started': True, 'status': {'phase': 'migrating', 'baseline_done': True, 'baseline_seq': 26, 'replicated_seq': 32, 'replayed_requests': 6, 'replay_errors': 0, 'north_max_seq': 32,"
+    },
+    {
+      "name": "supervisor-ready-to-shutdown",
+      "ok": true,
+      "detail": "phase=ready_to_shutdown convergence={'match': True, 'barrier_seq': 32, 'diff': '', 'north_counts': {'batches': 9, 'findings': 43, 'barrier_requests': 32, 'requests_total': 32}, 'south_counts': {'batches': 9, 'findings': 52, 'requests': 41}, 'checked_at': '2026-12-08T21:21:01Z'}"
+    },
+    {
+      "name": "convergence-matches",
+      "ok": true,
+      "detail": "north={'batches': 9, 'findings': 43, 'barrier_requests': 32, 'requests_total': 32} south={'batches': 9, 'findings': 52, 'requests': 41} diff="
+    },
+    {
+      "name": "north-storage-shutdown-hook",
+      "ok": true,
+      "detail": "in-process callback"
+    },
+    {
+      "name": "north-address-served-after-shutdown",
+      "ok": true,
+      "detail": "status=200"
+    },
+    {
+      "name": "north-batch7-v4-after-shutdown",
+      "ok": true,
+      "detail": "version=4"
+    },
+    {
+      "name": "pre-cutover-append-resend-replays",
+      "ok": true,
+      "detail": "status=200 replay_flag=1 body={'batch': {'finding_count': 4, 'findings': [{'added_version': 3, 'batch_id': 7, 'content': '北站移交批次7：版本1 初检异常项 A', 'created_at': '2026-12-08 21:20:54', 'id': 101}, {'added_version': 3, 'batch_id': 7, 'content': '北站移交批次7：版本2 复检确认异常项 A 成立', 'created_at': '2026-12-08 21:20:54', 'id': 102}, {'added_versi"
+    },
+    {
+      "name": "pre-cutover-stale-signoff-resend-original-conflict",
+      "ok": true,
+      "detail": "status=409 hdr=1 body={'details': {'batch': {'finding_count': 4, 'findings': [{'added_version': 3, 'batch_id': 7, 'content': '北站移交批次7：版本1 初检异常项 A', 'created_at': '2026-12-08 21:20:54', 'id': 101}, {'added_version': 3, 'batch_id': 7, 'content': '北站移交批次7：版本2 复检确认异常项 A 成立', 'created_at': '2026-12-08 21:20:54', 'id': 102}, {"
+    },
+    {
+      "name": "fresh-stale-signoff-still-conflicts-on-south",
+      "ok": true,
+      "detail": "status=409 body={'ok': False, 'error': 'version_conflict', 'message': '签核版本 3 与当前版本 4 不一致；请以版本 4 重新审阅签核', 'details': {'station': 'north', 'batch_id': 7, 'submitted_version': 3, 'current_version': 4, 'batch': {'station': 'north', 'id': 7, 'sample_id': 'SAMPLE-N-HANDOVER', 'version': 4, 'status': 'open', 'signed_vers"
+    },
+    {
+      "name": "signed-north-batch-still-immutable",
+      "ok": true,
+      "detail": "status=409 error=batch_signed"
+    },
+    {
+      "name": "south-batch7-isolation-after-merge",
+      "ok": true,
+      "detail": "south7 version=2 contents=['南站同编号批次7：南站自己的版本1发现', '南站同编号批次7：南站自己的版本2发现']"
+    },
+    {
+      "name": "south-batch1-isolation-after-merge",
+      "ok": true,
+      "detail": "count=21"
+    },
+    {
+      "name": "north-batch1-data-intact-after-cutover",
+      "ok": true,
+      "detail": "version=23 count=23"
+    },
+    {
+      "name": "client-north-no-unexpected-failures",
+      "ok": true,
+      "detail": "unexpected=0 samples=[]"
+    },
+    {
+      "name": "client-north-readback-consistent",
+      "ok": true,
+      "detail": "ok=390 bad=0"
+    },
+    {
+      "name": "client-north-idempotency-checks-pass",
+      "ok": true,
+      "detail": "resend=46/0 mismatch=22/0"
+    },
+    {
+      "name": "client-north-traffic-substantial",
+      "ok": true,
+      "detail": "requests=391 append_ok=390 conflicts=31"
+    },
+    {
+      "name": "client-south-no-unexpected-failures",
+      "ok": true,
+      "detail": "unexpected=0 samples=[]"
+    },
+    {
+      "name": "client-south-readback-consistent",
+      "ok": true,
+      "detail": "ok=392 bad=0"
+    },
+    {
+      "name": "client-south-idempotency-checks-pass",
+      "ok": true,
+      "detail": "resend=55/0 mismatch=21/0"
+    },
+    {
+      "name": "client-south-traffic-substantial",
+      "ok": true,
+      "detail": "requests=393 append_ok=392 conflicts=25"
+    }
+  ],
+  "checks_total": 30,
+  "checks_passed": 30,
+  "failures": [],
+  "evidence": {
+    "baseline": {
+      "north_batch7_version": 3,
+      "south_batch7_version": 2,
+      "north_batch1_version": 2,
+      "south_batch1_version": 3
+    },
+    "example": {
+      "append_request_id": "accept-handover-append-617614842e",
+      "stale_sign_request_id": "accept-stale-signoff-v3-617614842e",
+      "first_version": 4,
+      "first_finding_id": 326
+    },
+    "cutover_status": {
+      "phase": "ready_to_shutdown",
+      "generation": 1,
+      "old_north_upstream": "http://127.0.0.1:32799",
+      "convergence": {
+        "match": true,
+        "barrier_seq": 32,
+        "diff": "",
+        "north_counts": {
+          "batches": 9,
+          "findings": 43,
+          "barrier_requests": 32,
+          "requests_total": 32
+        },
+        "south_counts": {
+          "batches": 9,
+          "findings": 52,
+          "requests": 41
+        },
+        "checked_at": "2026-12-08T21:21:01Z"
+      },
+      "replayed_requests": 6
+    },
+    "client_north": {
+      "requests_total": 391,
+      "append_ok": 390,
+      "signoff_ok": 1,
+      "business_conflict": 31,
+      "conflict_codes": {
+        "already_signed": 31
+      },
+      "readback_ok": 390,
+      "readback_mismatch": 0,
+      "resend_ok": 46,
+      "resend_bad": 0,
+      "mismatch_ok": 22,
+      "mismatch_bad": 0,
+      "selfcheck_skipped_cutover_window": 0,
+      "unexpected_failures": 0,
+      "network_errors": 0,
+      "server_errors_5xx": 0
+    },
+    "client_south": {
+      "requests_total": 393,
+      "append_ok": 392,
+      "signoff_ok": 1,
+      "business_conflict": 25,
+      "conflict_codes": {
+        "already_signed": 25
+      },
+      "readback_ok": 392,
+      "readback_mismatch": 0,
+      "resend_ok": 55,
+      "resend_bad": 0,
+      "mismatch_ok": 21,
+      "mismatch_bad": 0,
+      "selfcheck_skipped_cutover_window": 2,
+      "unexpected_failures": 0,
+      "network_errors": 0,
+      "server_errors_5xx": 0
+    }
+  },
+  "elapsed_s": 55.3
+}

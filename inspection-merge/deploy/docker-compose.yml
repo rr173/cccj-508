@@ -1,0 +1,191 @@
+# Online inspection-batch merge topology.
+#
+#   north-ds      : original North Datasette + its own SQLite file (volume north-data)
+#   south-ds      : South Datasette + its own SQLite file (volume south-data);
+#                   after migration it also hosts the merged station=north
+#                   namespace
+#   router        : reloadable reverse proxy with atomic route swap and
+#                   in-flight request pinning (tools/router_proxy.py);
+#                   stable client addresses are /north/v1 and /south/v1
+#   supervisor    : online merge / tail replay / cutover / retirement readiness
+#   north-client   : independent load+readback client for the North station
+#   south-client  : independent load+readback client for the South station
+#
+# Drive the whole acceptance with:  ./deploy/docker_acceptance.sh
+name: inspection-merge
+
+x-app-image: &app-image inspection-merge-app:latest
+x-app-build: &app-build
+  context: ..
+  dockerfile: deploy/Dockerfile
+  network: host
+
+services:
+  north-ds:
+    image: *app-image
+    build: *app-build
+    environment:
+      STATION: north
+      INSPECTION_STATION: north
+      INSPECTION_ADMIN_TOKEN: inspection-admin-token
+    volumes:
+      - north-data:/data
+    entrypoint: ["/bin/sh", "/app/inspection-merge/deploy/entrypoint-datasette.sh"]
+    networks: [inspection]
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; r=urllib.request.urlopen('http://127.0.0.1:8001/api/inspection/v1/admin/health', timeout=5); raise SystemExit(0 if r.status==200 else 1)"]
+      interval: "3s"
+      timeout: "5s"
+      retries: 20
+      start_period: "15s"
+
+  south-ds:
+    image: *app-image
+    build: *app-build
+    environment:
+      STATION: south
+      INSPECTION_STATION: south
+      INSPECTION_ADMIN_TOKEN: inspection-admin-token
+    volumes:
+      - south-data:/data
+    entrypoint: ["/bin/sh", "/app/inspection-merge/deploy/entrypoint-datasette.sh"]
+    networks: [inspection]
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; r=urllib.request.urlopen('http://127.0.0.1:8001/api/inspection/v1/admin/health', timeout=5); raise SystemExit(0 if r.status==200 else 1)"]
+      interval: "3s"
+      timeout: "5s"
+      retries: 20
+      start_period: "15s"
+
+  router:
+    image: *app-image
+    build: *app-build
+    command: ["python", "/app/inspection-merge/tools/router_proxy.py", "--config", "/config/routes.json"]
+    volumes:
+      # The supervisor atomically rewrites routes.json here at cutover.
+      - ./router:/config
+    ports:
+      - "${ROUTER_PORT:-8080}:8080"
+    depends_on:
+      north-ds: {condition: service_healthy}
+      south-ds: {condition: service_healthy}
+    networks: [inspection]
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; r=urllib.request.urlopen('http://127.0.0.1:8081/health', timeout=5); raise SystemExit(0 if r.status==200 else 1)"]
+      interval: "3s"
+      timeout: "5s"
+      retries: 20
+      start_period: "5s"
+
+  supervisor:
+    image: *app-image
+    build: *app-build
+    command:
+      - python
+      - /app/inspection-merge/tools/migration_supervisor.py
+      - --serve
+      - --control-host
+      - "0.0.0.0"
+      - --control-port
+      - "9090"
+      - --north-base
+      - http://north-ds:8001
+      - --south-base
+      - http://south-ds:8001
+      - --router-config
+      - /config/routes.json
+      - --router-admin
+      - http://router:8081
+      - --admin-token
+      - inspection-admin-token
+      - --state-file
+      - /state/supervisor_state.json
+      - --poll-interval
+      - "0.1"
+      - --drain-quiet-seconds
+      - "1.2"
+    volumes:
+      - ./router:/config
+      - supervisor-state:/state
+    ports:
+      - "${SUPERVISOR_PORT:-9090}:9090"
+    depends_on:
+      router: {condition: service_healthy}
+      north-ds: {condition: service_healthy}
+      south-ds: {condition: service_healthy}
+    networks: [inspection]
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; r=urllib.request.urlopen('http://127.0.0.1:9090/health', timeout=5); raise SystemExit(0 if r.status==200 else 1)"]
+      interval: "3s"
+      timeout: "5s"
+      retries: 20
+      start_period: "5s"
+
+  north-client:
+    image: *app-image
+    build: *app-build
+    command:
+      - python
+      - /app/inspection-merge/tools/station_client.py
+      - --base
+      - http://router:8080/north/v1
+      - --station
+      - north
+      - --supervisor-url
+      - http://supervisor:9090
+      - --batch-ids
+      - "1,2,3,4,5,6"
+      - --signoff-batch-ids
+      - "8"
+      - --duration
+      - "0"
+      - --workers
+      - "2"
+      - --request-gap
+      - "0.5"
+      - --report
+      - /reports/north-client.json
+    volumes:
+      - ../reports:/reports
+    depends_on:
+      router: {condition: service_healthy}
+    networks: [inspection]
+
+  south-client:
+    image: *app-image
+    build: *app-build
+    command:
+      - python
+      - /app/inspection-merge/tools/station_client.py
+      - --base
+      - http://router:8080/south/v1
+      - --station
+      - south
+      - --supervisor-url
+      - http://supervisor:9090
+      - --batch-ids
+      - "1,2,3,4,5,6"
+      - --signoff-batch-ids
+      - "8"
+      - --duration
+      - "0"
+      - --workers
+      - "2"
+      - --request-gap
+      - "0.5"
+      - --report
+      - /reports/south-client.json
+    volumes:
+      - ../reports:/reports
+    depends_on:
+      router: {condition: service_healthy}
+    networks: [inspection]
+
+volumes:
+  north-data:
+  south-data:
+  supervisor-state:
+
+networks:
+  inspection:
+    driver: bridge

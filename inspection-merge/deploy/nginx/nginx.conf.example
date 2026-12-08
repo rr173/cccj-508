@@ -1,0 +1,57 @@
+# Reference production-style routing for the cutover.
+#
+# The default compose stack uses tools/router_proxy.py (zero-dependency,
+# behavior verified by tests/test_router_proxy.py and the full E2E), which
+# provides atomic config reload and in-flight request pinning.  This file is
+# the equivalent nginx configuration if the site standardizes on nginx.
+#
+# Cutover procedure:
+#   1. Start with north_location proxying to north_storage.
+#   2. After the supervisor reaches ready_to_shutdown (or, in a manual
+#      migration, after the final barrier sync), change the north upstream
+#      below to south_storage and run:  nginx -t && nginx -s reload
+#   3. nginx reload starts new workers with the new config; old workers keep
+#      serving requests that entered the old route and finish them gracefully
+#      (the task's "进入旧路由后尚未结束的请求" requirement).  Wait for old
+#      workers / active connections to drain before stopping north-ds.
+#
+# The stable client addresses are unchanged throughout:
+#   http://<gateway>/north/v1/...  and  http://<gateway>/south/v1/...
+
+upstream north_storage {
+    server north-ds:8001;
+    keepalive 16;
+}
+
+upstream south_storage {
+    server south-ds:8001;
+    keepalive 16;
+}
+
+server {
+    listen 8080;
+    server_name _;
+
+    # Long-lived enough for the load clients; buffered JSON responses only.
+    proxy_http_version 1.1;
+    proxy_set_header Connection "";
+    proxy_set_header Host $host;
+    proxy_read_timeout 60s;
+
+    # North stable address.  At cutover, point proxy_pass at south_storage
+    # (the merged South instance serves station=north from the same API).
+    location /north/v1/ {
+        rewrite ^/north/v1/(.*)$ /api/inspection/v1/stations/north/$1 break;
+        proxy_pass http://north_storage;
+    }
+
+    # South stable address (always served by the South storage).
+    location /south/v1/ {
+        rewrite ^/south/v1/(.*)$ /api/inspection/v1/stations/south/$1 break;
+        proxy_pass http://south_storage;
+    }
+
+    # Router/admin equivalents are provided by router_proxy's admin port;
+    # with nginx you would expose the supervisor control API separately,
+    # e.g. via a dedicated internal server on 9090.
+}
