@@ -1,0 +1,370 @@
+{
+  "ok": true,
+  "checks_total": 54,
+  "checks_passed": 54,
+  "failures": [],
+  "checks": [
+    {
+      "name": "health-200",
+      "ok": true,
+      "detail": "status=200 body={\"ok\": true, \"service\": \"report_guard\", \"time\": \"2026-12-09T05:47:41.788266+00:00\", \"reports_tracked\": 0, \"totals\": {\"queued\": 0, \"executing\": 0}}"
+    },
+    {
+      "name": "slow-sql-burns-at-least-20s-uninterrupted",
+      "ok": true,
+      "detail": "seed 直连实测慢 SQL N=27565774 单跑 25.16s",
+      "burn_seconds": 25.16
+    },
+    {
+      "name": "status-requires-token",
+      "ok": true,
+      "detail": "anonymous status -> 401"
+    },
+    {
+      "name": "status-rejects-wrong-token",
+      "ok": true,
+      "detail": "wrong token -> 401"
+    },
+    {
+      "name": "pause-requires-token",
+      "ok": true,
+      "detail": "anonymous pause -> 401"
+    },
+    {
+      "name": "console-anon-login",
+      "ok": true,
+      "detail": "console anon -> 401"
+    },
+    {
+      "name": "console-admin-html",
+      "ok": true,
+      "detail": "console token -> 200 len=9699"
+    },
+    {
+      "name": "status-json-200",
+      "ok": true,
+      "detail": "status -> 200"
+    },
+    {
+      "name": "status-lists-slow-report",
+      "ok": true,
+      "detail": "rows=[('analytics', 'region_report'), ('analytics', 'slow_daily'), ('ops', 'fast_summary'), ('ops', 'metric_breakdown'), ('ops', 'slow_daily')]"
+    },
+    {
+      "name": "status-lists-fast-report",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "status-lists-crossdb-same-name",
+      "ok": true,
+      "detail": "analytics/slow_daily present=True"
+    },
+    {
+      "name": "status-fields-present",
+      "ok": true,
+      "detail": "slow_row keys=['calls_cancelled', 'calls_started', 'calls_succeeded', 'database', 'executing', 'key', 'longest_exec_seconds', 'paused', 'paused_rejected', 'paused_since', 'queued', 'read_only', 'report']"
+    },
+    {
+      "name": "status-csv",
+      "ok": true,
+      "detail": "status.csv -> 200 ct=text/csv; charset=utf-8 head='database,report,read_only,paused,queued,executing,longest_exec_seconds,calls_started,calls_succeeded,calls_cancelled,paused_rejected,paused_since\\nanalytics,regi'"
+    },
+    {
+      "name": "fast-report-json-idle",
+      "ok": true,
+      "detail": "status=200 rows=200 dt=0.015s"
+    },
+    {
+      "name": "fast-report-idle-under-1s",
+      "ok": true,
+      "detail": "idle fast latency 0.015s >= 1.0s"
+    },
+    {
+      "name": "fast-report-html",
+      "ok": true,
+      "detail": "html -> 200 len=91975"
+    },
+    {
+      "name": "fast-report-csv",
+      "ok": true,
+      "detail": "csv -> 200 ct=text/plain; charset=utf-8 head='id,metric,value,created_at\\r\\n1,orders_paid,988.62,2026-12-10 08:01:00\\r\\n2,revenue_'"
+    },
+    {
+      "name": "crossdb-same-name-before-load",
+      "ok": true,
+      "detail": "analytics/slow_daily -> 200 rows=[{'database_name': 'analytics', 'report_name': 'slow_daily', 'marker': 20260101, 'value': 42}]"
+    },
+    {
+      "name": "load-shape-observed-via-status",
+      "ok": true,
+      "detail": "executing=2 queued=1 started=3 longest=0.089s"
+    },
+    {
+      "name": "longest-exec-duration--reported",
+      "ok": true,
+      "detail": "t1=0.089 t2=0.693"
+    },
+    {
+      "name": "pause-success-within-5s",
+      "ok": true,
+      "detail": "status=200 dt=0.027s body={\"ok\": true, \"action\": \"pause\", \"message\": \"已暂停 ops/slow_daily，取消在途调用 3 个。\", \"database\": \"ops\", \"report\": \"slow_daily\", \"paused\": true, \"already_paused\": false, \"cancel_targets\": 3, \"futures_cancelled\": 0, \"connections_interrupted\": 2, \"settled\": true, \"queued\": 0, \"executing\": 0, \"longest_exec_seco",
+      "pause_latency": 0.027
+    },
+    {
+      "name": "pause-reports-cancel-targets",
+      "ok": true,
+      "detail": "cancel_targets=3 stats=0/2 settled=True"
+    },
+    {
+      "name": "concurrent-fast-report-ok-within-5s",
+      "ok": true,
+      "detail": "fast concurrent status=200 dt=0.015s rows=200",
+      "fast_latency": 0.015
+    },
+    {
+      "name": "cancel-json-slow-json-1",
+      "ok": true,
+      "detail": "status=409 code=report_cancelled_by_admin arrive+0.007s body='{\"ok\": false, \"error\": {\"code\": \"report_cancelled_by_admin\", \"message\": \"\\\\u62a5\\\\u8868 ops/slow_daily \\\\u7684\\\\u672c\\\\u6b21\\\\u8c03\\\\u7528\\\\u5df2\\\\u88ab\\\\u7ba1\\\\u7406\\\\u5458\\\\u6682\\\\u505c\\\\u5904\\\\'"
+    },
+    {
+      "name": "cancel-arrival-within-5s-slow-json-1",
+      "ok": true,
+      "detail": "arrival 0.007s after pause issued"
+    },
+    {
+      "name": "cancel-json-slow-json-2",
+      "ok": true,
+      "detail": "status=409 code=report_cancelled_by_admin arrive+0.009s body='{\"ok\": false, \"error\": {\"code\": \"report_cancelled_by_admin\", \"message\": \"\\\\u62a5\\\\u8868 ops/slow_daily \\\\u7684\\\\u672c\\\\u6b21\\\\u8c03\\\\u7528\\\\u5df2\\\\u88ab\\\\u7ba1\\\\u7406\\\\u5458\\\\u6682\\\\u505c\\\\u5904\\\\'"
+    },
+    {
+      "name": "cancel-arrival-within-5s-slow-json-2",
+      "ok": true,
+      "detail": "arrival 0.009s after pause issued"
+    },
+    {
+      "name": "cancel-json-slow-json-3",
+      "ok": true,
+      "detail": "status=409 code=report_cancelled_by_admin arrive+0.008s body='{\"ok\": false, \"error\": {\"code\": \"report_cancelled_by_admin\", \"message\": \"\\\\u62a5\\\\u8868 ops/slow_daily \\\\u7684\\\\u672c\\\\u6b21\\\\u8c03\\\\u7528\\\\u5df2\\\\u88ab\\\\u7ba1\\\\u7406\\\\u5458\\\\u6682\\\\u505c\\\\u5904\\\\'"
+    },
+    {
+      "name": "cancel-arrival-within-5s-slow-json-3",
+      "ok": true,
+      "detail": "arrival 0.008s after pause issued"
+    },
+    {
+      "name": "after-pause-counts-zero",
+      "ok": true,
+      "detail": "after={'database': 'ops', 'report': 'slow_daily', 'key': 'ops/slow_daily', 'paused': True, 'paused_since': '2026-12-09T05:47:42.728285+00:00', 'queued': 0, 'executing': 0, 'longest_exec_seconds': 0.0, 'calls_started': 3, 'calls_succeeded': 0, 'calls_cancelled': 3, 'paused_rejected': 0, 'read_only': True}"
+    },
+    {
+      "name": "paused-new-json",
+      "ok": true,
+      "detail": "status=409 code=report_paused dt=0.004s"
+    },
+    {
+      "name": "paused-new-html",
+      "ok": true,
+      "detail": "status=409 dt=0.004s"
+    },
+    {
+      "name": "paused-new-csv",
+      "ok": true,
+      "detail": "status=409 ct=text/csv; charset=utf-8 dt=0.004s body='error_code,message,database,report\\nreport_paused,报表 ops/slow_daily 已被管理员暂停：本次请求未进入数据库执行。恢复后该地址会立即重新接受调用。,ops,slow_daily\\n'"
+    },
+    {
+      "name": "crossdb-same-name-while-paused",
+      "ok": true,
+      "detail": "analytics while ops paused -> 200 rows=[{'database_name': 'analytics', 'report_name': 'slow_daily', 'marker': 20260101, 'value': 42}]"
+    },
+    {
+      "name": "same-db-other-report-while-paused",
+      "ok": true,
+      "detail": "fast_summary while slow paused -> 200"
+    },
+    {
+      "name": "crossdb-same-name-html-while-paused",
+      "ok": true,
+      "detail": "analytics html -> 200"
+    },
+    {
+      "name": "pause-idempotent",
+      "ok": true,
+      "detail": "re-pause -> 200 {\"ok\": true, \"action\": \"pause\", \"message\": \"\\u5df2\\u6682\\u505c ops/slow_daily\\uff0c\\u53d6\\u6d88\\u5728\\u9014\\u8c03\\u7528 0 \\u4e2a\\u3002\", \"database\": \"ops\", \"rep"
+    },
+    {
+      "name": "resume-200",
+      "ok": true,
+      "detail": "resume -> 200 {\"ok\": true, \"action\": \"resume\", \"message\": \"\\u5df2\\u6062\\u590d ops/slow_daily\\u3002\", \"database\": \"ops\", \"report\": \"slow_daily\", \"paused\": false, \"was_paused\": true, \"queued\": 0, \"executing\": 0, \"lon"
+    },
+    {
+      "name": "format-phase-both-executing",
+      "ok": true,
+      "detail": "html/csv executing=2 longest=0.095"
+    },
+    {
+      "name": "format-phase-pause-within-5s",
+      "ok": true,
+      "detail": "pause html/csv batch -> 200 dt=0.024s"
+    },
+    {
+      "name": "cancel-html-distinguishable",
+      "ok": true,
+      "detail": "status=409 arrive+0.005s code=True"
+    },
+    {
+      "name": "format-cancel-arrival-within-5s-slow-html",
+      "ok": true,
+      "detail": "arrival 0.005s after second pause"
+    },
+    {
+      "name": "cancel-csv-distinguishable",
+      "ok": true,
+      "detail": "status=409 ct=text/csv; charset=utf-8 arrive+0.004s body='error_code,message,database,report\\nreport_cancelled_by_admin,报表 ops/slow_daily 的本次调用已被管理员暂停处置取消，已在执行/排队的数据库查询均被中止或移除。这是管理员主动取消，不是普通 SQL 查询超时。,ops,slow_daily\\n'"
+    },
+    {
+      "name": "format-cancel-arrival-within-5s-slow-csv",
+      "ok": true,
+      "detail": "arrival 0.004s after second pause"
+    },
+    {
+      "name": "resume-after-format-phase",
+      "ok": true,
+      "detail": "second resume -> 200"
+    },
+    {
+      "name": "resume-address-immediately-serves",
+      "ok": true,
+      "detail": "post-resume slow address -> 200 rows=[{'iterations': 300000, 'checksum': 150012630699.7317}] dt=0.295s"
+    },
+    {
+      "name": "cancellation-counters-recorded",
+      "ok": true,
+      "detail": "final slow row totals={'calls_started': 6, 'calls_succeeded': 1, 'calls_cancelled': 5, 'paused_rejected': 3}"
+    },
+    {
+      "name": "paused-rejects-counted",
+      "ok": true,
+      "detail": "paused_rejected=3"
+    },
+    {
+      "name": "resume-not-paused-in-status",
+      "ok": true,
+      "detail": "paused=False"
+    },
+    {
+      "name": "post-handling-fast-json",
+      "ok": true,
+      "detail": "fast json after handling -> 200"
+    },
+    {
+      "name": "post-handling-fast-csv",
+      "ok": true,
+      "detail": "fast csv after handling -> 200"
+    },
+    {
+      "name": "post-handling-fast-html",
+      "ok": true,
+      "detail": "fast html after handling -> 200"
+    },
+    {
+      "name": "post-handling-crossdb",
+      "ok": true,
+      "detail": "crossdb after handling -> 200"
+    },
+    {
+      "name": "action-missing-report-400",
+      "ok": true,
+      "detail": "pause missing report -> 400"
+    }
+  ],
+  "elapsed_s": 1.62,
+  "timings": {
+    "slow_burn_seconds": 25.16,
+    "fast_idle_seconds": 0.015,
+    "pause_latency_s": 0.027,
+    "fast_concurrent_latency_s": 0.015,
+    "cancel_max_arrival_s": 0.009
+  },
+  "load": {
+    "shape": {
+      "queued": 1,
+      "executing": 2,
+      "longest_exec_seconds": 0.089
+    },
+    "longest_sample": 0.693,
+    "cancel_max_arrival_s": 0.009,
+    "after_pause": {
+      "paused": true,
+      "queued": 0,
+      "executing": 0,
+      "longest_exec_seconds": 0.0,
+      "calls_cancelled": 3
+    }
+  },
+  "base_url": "http://127.0.0.1:37409",
+  "slow_iterations": 27565774,
+  "cli_smoke": {
+    "ok": true,
+    "checks": [
+      {
+        "name": "cli-health",
+        "ok": true,
+        "args": [
+          "health"
+        ],
+        "rc": 0,
+        "stdout": "{\n  \"ok\": true,\n  \"service\": \"report_guard\",\n  \"time\": \"2026-12-09T05:47:43.381354+00:00\",\n  \"reports_tracked\": 3,\n  \"totals\": {\n    \"queued\": 0,\n    \"executing\": 0\n  }\n}\n",
+        "stderr": ""
+      },
+      {
+        "name": "cli-status-json",
+        "ok": true,
+        "args": [
+          "status",
+          "--format",
+          "json"
+        ],
+        "rc": 0,
+        "stdout": "{\n  \"ok\": true,\n  \"service\": \"report_guard\",\n  \"time\": \"2026-12-09T05:47:43.466685+00:00\",\n  \"prefix\": \"/-/report-guard\",\n  \"totals\": {\n    \"queued\": 0,\n    \"executing\": 0\n  },\n  \"reports\": [\n    {\n      \"database\": \"analytics\",\n      \"report\": \"region_report\",\n      \"key\": \"analytics/region_report\",\n      \"read_only\": true,\n      \"paused\": false,\n      \"paused_since\": null,\n      \"queued\": 0,\n      \"executing\": 0,\n      \"longest_exec_seconds\": 0.0,\n      \"calls_started\": 0,\n      \"calls_succeeded\": 0,\n      \"calls_cancelled\": 0,\n      \"paused_rejected\": 0\n    },\n    {\n      \"database\": \"analytics\",\n      \"report\": \"slow_daily\",\n      \"key\": \"analytics/slow_daily\",\n      \"paused\": false,\n      \"paused_since\": null,\n      \"queued\": 0,\n      \"executing\": 0,\n      \"longest_exec_seconds\": 0.0,\n      \"calls_started\": 4,\n      \"calls_succeeded\": 4,\n      \"calls_cancelled\": 0,\n      \"paused_rejected\": 0,\n      \"read_only\": true\n    },\n    {\n      \"database\": \"ops\",\n      \"report\": \"fast_summary\",\n      \"key\": \"ops/fast_summary\",\n      \"paused\": false,\n      \"paused_since\": null,\n      \"queued\": 0,\n      \"executing\": 0,\n      \"longest_exec_seconds\": 0.0,\n      \"calls_started\": 8,\n      \"calls_succeeded\": 8,\n      \"calls_cancelled\": 0,\n      \"paused_rejected\": 0,\n      \"read_only\": true\n    },\n    {\n      \"database\": \"ops\",\n      \"report\": \"metric_breakdown\",\n      \"key\": \"ops/metric_breakdown\",\n      \"read_only\": true,\n      \"paused\": false,\n      \"paused_since\": null,\n      \"queued\": 0,\n      \"executing\": 0,\n      \"longest_exec_seconds\": 0.0,\n      \"calls_started\": 0,\n      \"calls_succeeded\": 0,\n      \"calls_cancelled\": 0,\n      \"paused_rejected\": 0\n    },\n    {\n      \"database\": \"ops\",\n      \"report\": \"slow_daily\",\n      \"key\": \"ops/slow_daily\",\n      \"paused\": false,\n      \"paused_since\": null,\n      \"queued\": 0,\n      \"executing\": 0,\n      \"longest_exec_seconds\": 0.0,\n      \"calls_started\": 6,\n      \"calls_succeeded\": 1,\n      \"calls_cancelled\": 5,\n      \"paused_rejected\": 3,\n      \"read_only\": true\n    }\n  ]\n}\n",
+        "stderr": ""
+      },
+      {
+        "name": "cli-status-csv",
+        "ok": true,
+        "args": [
+          "status",
+          "--format",
+          "csv"
+        ],
+        "rc": 0,
+        "stdout": "database,report,read_only,paused,queued,executing,longest_exec_seconds,calls_started,calls_succeeded,calls_cancelled,paused_rejected,paused_since\nanalytics,region_report,true,false,0,0,0.000,0,0,0,0,\nanalytics,slow_daily,true,false,0,0,0.000,4,4,0,0,\nops,fast_summary,true,false,0,0,0.000,8,8,0,0,\nops,metric_breakdown,true,false,0,0,0.000,0,0,0,0,\nops,slow_daily,true,false,0,0,0.000,6,1,5,3,\n",
+        "stderr": ""
+      },
+      {
+        "name": "cli-pause-fast",
+        "ok": true,
+        "args": [
+          "pause",
+          "ops",
+          "fast_summary"
+        ],
+        "rc": 0,
+        "stdout": "{\n  \"ok\": true,\n  \"action\": \"pause\",\n  \"message\": \"已暂停 ops/fast_summary，取消在途调用 0 个。\",\n  \"database\": \"ops\",\n  \"report\": \"fast_summary\",\n  \"paused\": true,\n  \"already_paused\": false,\n  \"cancel_targets\": 0,\n  \"futures_cancelled\": 0,\n  \"connections_interrupted\": 0,\n  \"settled\": true,\n  \"queued\": 0,\n  \"executing\": 0,\n  \"longest_exec_seconds\": 0.0\n}\n",
+        "stderr": ""
+      },
+      {
+        "name": "cli-resume-fast",
+        "ok": true,
+        "args": [
+          "resume",
+          "ops",
+          "fast_summary"
+        ],
+        "rc": 0,
+        "stdout": "{\n  \"ok\": true,\n  \"action\": \"resume\",\n  \"message\": \"已恢复 ops/fast_summary。\",\n  \"database\": \"ops\",\n  \"report\": \"fast_summary\",\n  \"paused\": false,\n  \"was_paused\": true,\n  \"queued\": 0,\n  \"executing\": 0,\n  \"longest_exec_seconds\": 0.0\n}\n",
+        "stderr": ""
+      }
+    ]
+  }
+}
