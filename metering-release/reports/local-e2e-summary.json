@@ -1,0 +1,359 @@
+{
+  "ok": true,
+  "checks_total": 70,
+  "checks_passed": 70,
+  "failures": [],
+  "checks": [
+    {
+      "name": "health-200",
+      "ok": true,
+      "detail": "status=200 body={'ok': True, 'service': 'metering_release', 'current_version': 'v1', 'time': '2026-12-09T02:41:18Z'}"
+    },
+    {
+      "name": "health-current-v1",
+      "ok": true,
+      "detail": "current=v1"
+    },
+    {
+      "name": "current-endpoint-v1",
+      "ok": true,
+      "detail": "status=200"
+    },
+    {
+      "name": "current-header-v1",
+      "ok": true,
+      "detail": "hdr=v1"
+    },
+    {
+      "name": "v1-json-200",
+      "ok": true,
+      "detail": "status=200 body="
+    },
+    {
+      "name": "v1-json-header",
+      "ok": true,
+      "detail": "hdr=v1"
+    },
+    {
+      "name": "v1-json-body-version",
+      "ok": true,
+      "detail": "release_version=v1"
+    },
+    {
+      "name": "v1-point1-16",
+      "ok": true,
+      "detail": "point1={'point_id': 1, 'reading': 8, 'coefficient': 2, 'result': 16}"
+    },
+    {
+      "name": "v1-row-count",
+      "ok": true,
+      "detail": "rows=400000"
+    },
+    {
+      "name": "v1-all-rows-formula",
+      "ok": true,
+      "detail": "every result == reading*coefficient"
+    },
+    {
+      "name": "v1-csv-200",
+      "ok": true,
+      "detail": "status=200"
+    },
+    {
+      "name": "v1-csv-header-version",
+      "ok": true,
+      "detail": "hdr=v1"
+    },
+    {
+      "name": "v1-csv-header-row",
+      "ok": true,
+      "detail": "header=['point_id', 'reading', 'coefficient', 'result']"
+    },
+    {
+      "name": "v1-csv-full-content",
+      "ok": true,
+      "detail": "csv_rows=400000 expected=400000 first_mismatch=None"
+    },
+    {
+      "name": "v1-csv-point1",
+      "ok": true,
+      "detail": "point1=('1', '8', '2', '16')"
+    },
+    {
+      "name": "native-readings-table-200",
+      "ok": true,
+      "detail": "status=200 text={\"ok\": true, \"next\": \"5\", \"next_url\": \"http://127.0.0.1:35921/readings/readings.json?_size=5&_next=5\", \"rows\": [{\"point_id\": 1, \"reading\": 8, \"note\": \"v1 \\u6d4b\\u70b91 \\u8bfb\\u6570\\uff08\\u9898\\u9762\\u"
+    },
+    {
+      "name": "native-readings-version-header",
+      "ok": true,
+      "detail": "hdr=v1"
+    },
+    {
+      "name": "native-readings-content-v1",
+      "ok": true,
+      "detail": "first={'point_id': 1, 'reading': 8, 'note': 'v1 测点1 读数（题面样例）'}"
+    },
+    {
+      "name": "native-coefficients-table-200",
+      "ok": true,
+      "detail": "status=200"
+    },
+    {
+      "name": "native-coefficients-version-header",
+      "ok": true,
+      "detail": "hdr=v1"
+    },
+    {
+      "name": "native-coefficients-content-v1",
+      "ok": true,
+      "detail": "first={'point_id': 1, 'coefficient': 2, 'note': 'v1 测点1 系数（题面样例）'}"
+    },
+    {
+      "name": "native-crossdb-query-200-and-v1",
+      "ok": true,
+      "detail": "status=200 p1=[1, 8, 2, 16] body={\"ok\": true, \"rows\": [[1, 8, 2, 16], [2, 1002, 3, 3006], [3, 1003, 1, 1003], [4, 1004, 2, 2008], [5, 1005, 3, 3015]], \"truncated\": false}"
+    },
+    {
+      "name": "native-crossdb-version-header",
+      "ok": true,
+      "detail": "hdr=v1"
+    },
+    {
+      "name": "publish-bad-token-401",
+      "ok": true,
+      "detail": "status=401 body={'ok': False, 'error': 'unauthorized', 'message': '管理员接口需要有效令牌：请通过 X-Admin-Token 头、Authorization: Bearer 或 ?token= 提供。', 'details': {'auth_scheme': 'X-Admin-Token / Bearer / token query'}}"
+    },
+    {
+      "name": "publish-missing-token-401",
+      "ok": true,
+      "detail": "status=401"
+    },
+    {
+      "name": "reject-missing-file-422-file_not_found",
+      "ok": true,
+      "detail": "status=422 codes=['file_not_found'] message=更正包校验失败：两份库必须都能打开且包含报表所需的全部表和列；本次发布未生效，两份在线库继续使用原版本。"
+    },
+    {
+      "name": "reject-missing-file-keeps-current-v1",
+      "ok": true,
+      "detail": "details={'current_version': 'v1'}"
+    },
+    {
+      "name": "reject-bad-table-422-missing_table",
+      "ok": true,
+      "detail": "status=422 codes=['missing_table'] message=更正包校验失败：两份库必须都能打开且包含报表所需的全部表和列；本次发布未生效，两份在线库继续使用原版本。"
+    },
+    {
+      "name": "reject-bad-table-keeps-current-v1",
+      "ok": true,
+      "detail": "details={'current_version': 'v1'}"
+    },
+    {
+      "name": "reject-bad-column-422-missing_column",
+      "ok": true,
+      "detail": "status=422 codes=['missing_column'] message=更正包校验失败：两份库必须都能打开且包含报表所需的全部表和列；本次发布未生效，两份在线库继续使用原版本。"
+    },
+    {
+      "name": "reject-bad-column-keeps-current-v1",
+      "ok": true,
+      "detail": "details={'current_version': 'v1'}"
+    },
+    {
+      "name": "reject-bad-not-sqlite-422-file_unreadable",
+      "ok": true,
+      "detail": "status=422 codes=['file_unreadable'] message=更正包校验失败：两份库必须都能打开且包含报表所需的全部表和列；本次发布未生效，两份在线库继续使用原版本。"
+    },
+    {
+      "name": "reject-bad-not-sqlite-keeps-current-v1",
+      "ok": true,
+      "detail": "details={'current_version': 'v1'}"
+    },
+    {
+      "name": "duplicate-version-409",
+      "ok": true,
+      "detail": "status=409 body={'ok': False, 'error': 'version_exists', 'message': \"版本号 'v1' 已经发布过；在线版本仍为 'v1'\", 'details': {'existing_version': 'v1', 'current_version': 'v1'}}"
+    },
+    {
+      "name": "after-failures-still-v1-16",
+      "ok": true,
+      "detail": "version=v1 p1={'point_id': 1, 'reading': 8, 'coefficient': 2, 'result': 16}"
+    },
+    {
+      "name": "slow-a-header-v1",
+      "ok": true,
+      "detail": "hdr=v1"
+    },
+    {
+      "name": "slow-a-first-chunk-has-csv-header",
+      "ok": true,
+      "detail": "first='point_id,reading,coefficient,result\\r\\n1,8,2,16\\r\\n2,1002,3,3006\\r\\n3,1003,1,1003\\r\\n4,1004,2,2008\\r\\n5,1005,3,3015\\r\\n6,1006,1,1006'"
+    },
+    {
+      "name": "slow-a-export-active-server-side",
+      "ok": true,
+      "detail": "v1={'active_readers': 2, 'active_csv_exports': 1, 'active_lease_kinds': {'request': 1, 'csv-export': 1}}"
+    },
+    {
+      "name": "status-v1-shows-reader",
+      "ok": true,
+      "detail": "v1 readers=2"
+    },
+    {
+      "name": "publish-v2-201",
+      "ok": true,
+      "detail": "status=201 body=发布版本 v2 已在本进程内启用；两份库已同时切换，原库名与访问地址不变。"
+    },
+    {
+      "name": "publish-v2-header",
+      "ok": true,
+      "detail": "hdr=v2"
+    },
+    {
+      "name": "publish-v2-previous",
+      "ok": true,
+      "detail": "prev=v1 current=v2"
+    },
+    {
+      "name": "post-publish-v2-point1-45",
+      "ok": true,
+      "detail": "hdr=v2 p1={'point_id': 1, 'reading': 15, 'coefficient': 3, 'result': 45}"
+    },
+    {
+      "name": "slow-b-header-v2",
+      "ok": true,
+      "detail": "hdr=v2"
+    },
+    {
+      "name": "slow-b-export-active-server-side",
+      "ok": true,
+      "detail": "v2={'active_readers': 2, 'active_csv_exports': 1, 'active_lease_kinds': {'request': 1, 'csv-export': 1}}"
+    },
+    {
+      "name": "publish-v3-201-while-b-open",
+      "ok": true,
+      "detail": "status=201 body=发布版本 v3 已在本进程内启用；两份库已同时切换，原库名与访问地址不变。"
+    },
+    {
+      "name": "post-publish-v3-point1-64",
+      "ok": true,
+      "detail": "hdr=v3 p1={'point_id': 1, 'reading': 16, 'coefficient': 4, 'result': 64}"
+    },
+    {
+      "name": "status-current-v3",
+      "ok": true,
+      "detail": "current=v3"
+    },
+    {
+      "name": "status-v1-busy-with-export-a",
+      "ok": true,
+      "detail": "v1={'active_readers': 2, 'active_csv_exports': 1, 'drainable': False, 'state': 'serving'}"
+    },
+    {
+      "name": "status-v2-busy-with-export-b",
+      "ok": true,
+      "detail": "v2={'active_readers': 2, 'active_csv_exports': 1, 'drainable': False, 'state': 'serving'}"
+    },
+    {
+      "name": "evict-busy-v2-409",
+      "ok": true,
+      "detail": "status=409 body=版本 'v2' 仍有 2 个读取者（其中 1 个 CSV 导出尚未结束），撤下已拒绝；这些导出会完整读完旧版，结束后即可撤下。"
+    },
+    {
+      "name": "evict-busy-v1-409",
+      "ok": true,
+      "detail": "status=409"
+    },
+    {
+      "name": "evict-current-v3-409",
+      "ok": true,
+      "detail": "status=409"
+    },
+    {
+      "name": "slow-b-full-content-v2",
+      "ok": true,
+      "detail": "rows=400000/400000 p1=('1', '15', '3', '45') mismatch=None"
+    },
+    {
+      "name": "status-v2-drainable-after-b",
+      "ok": true,
+      "detail": "v2={'active_readers': 0, 'active_csv_exports': 0, 'active_lease_kinds': {}, 'drainable': True, 'state': 'serving'}"
+    },
+    {
+      "name": "status-v1-still-busy-a",
+      "ok": true,
+      "detail": "v1 readers=2 kinds={'request': 1, 'csv-export': 1}"
+    },
+    {
+      "name": "evict-drained-v2-200",
+      "ok": true,
+      "detail": "status=200 body=版本 v2 的快照库与连接已释放。 kinds={}"
+    },
+    {
+      "name": "status-v2-marked-released",
+      "ok": true,
+      "detail": "v2={'state': 'released', 'released': True, 'released_at': '2026-12-09T02:41:27Z'}"
+    },
+    {
+      "name": "v2-snapshot-dir-removed",
+      "ok": true,
+      "detail": "dir=/tmp/metering-e2e-aa7ca9/state/releases/v2 exists=False"
+    },
+    {
+      "name": "after-v2-evict-current-still-v3-64",
+      "ok": true,
+      "detail": "version=v3 p1={'point_id': 1, 'reading': 16, 'coefficient': 4, 'result': 64}"
+    },
+    {
+      "name": "slow-a-still-open-v1-header",
+      "ok": true,
+      "detail": "hdr=v1"
+    },
+    {
+      "name": "slow-a-full-content-v1",
+      "ok": true,
+      "detail": "rows=400000/400000 p1=('1', '8', '2', '16') mismatch=None"
+    },
+    {
+      "name": "evict-drained-v1-200",
+      "ok": true,
+      "detail": "status=200 body=版本 v1 的快照库与连接已释放。 drained=True kinds={}"
+    },
+    {
+      "name": "v1-snapshot-dir-removed",
+      "ok": true,
+      "detail": "dir=/tmp/metering-e2e-aa7ca9/state/releases/v1 exists=False"
+    },
+    {
+      "name": "evict-v1-idempotent",
+      "ok": true,
+      "detail": "status=200 body={'ok': True, 'released': True, 'already_released': True, 'version': 'v1', 'message': '版本 v1 此前已撤下。', 'release': {'version': 'v1', 'sequence': 1, 'state': 'released', 'current': False, 'created_at': '2026-12-09T02:41:18Z', 'note': '进程启动时采纳的在线初始版本（原始两份只读库的快照）', 'active_readers': 0, 'active_csv_exports': 0, 'active_lease_kinds': {}, 'drainable': False, 'released': True, 'released_at': '2026-12-09T02:41:30Z', 'fingerprint': '8a0cedd08d3f', 'files': {'readings': {'path': None, 'size_bytes': 11214848, 'sha256': 'd783477f48eb64279b0c38c36b1b2cc02fd1ab539f4646d6e765aa78324f7952', 'validation': {'ok': True, 'table': 'readings', 'columns': ['point_id', 'reading'], 'row_count': 400000}}, 'coefficients': {'path': None, 'size_bytes': 10321920, 'sha256': '978a59a17228c9443d76ecd873d2e3ddd11664f528e9be9362d2d03cb08c6d1e', 'validation': {'ok': True, 'table': 'coefficients', 'columns': ['point_id', 'coefficient'], 'row_count': 400000}}}, 'sources': {'readings': {'source_path': '/tmp/metering-e2e-aa7ca9/seed/v1/readings.db', 'datasette_database': 'readings', 'origin': 'startup'}, 'coefficients': {'source_path': '/tmp/metering-e2e-aa7ca9/seed/v1/coefficients.db', 'datasette_database': 'coefficients', 'origin': 'startup'}}}, 'current_version': 'v3'}"
+    },
+    {
+      "name": "evict-unknown-404",
+      "ok": true,
+      "detail": "status=404"
+    },
+    {
+      "name": "final-current-v3",
+      "ok": true,
+      "detail": "current=v3"
+    },
+    {
+      "name": "final-report-v3-64",
+      "ok": true,
+      "detail": "hdr=v3"
+    },
+    {
+      "name": "final-native-readings-header-v3",
+      "ok": true,
+      "detail": "hdr=v3"
+    },
+    {
+      "name": "concurrent-queries-all-v3-consistent",
+      "ok": true,
+      "detail": "ok=24/24"
+    }
+  ],
+  "elapsed_s": 11.59
+}
